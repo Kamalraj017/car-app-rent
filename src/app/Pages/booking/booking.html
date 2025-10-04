@@ -1,0 +1,239 @@
+<div class="container mt-4">
+  <div class="row">
+
+    <!-- Left Column: Booking Cards -->
+    <div class="col-8">
+      <div class="row">
+
+        <!-- Booking Card 1 -->
+        <div class="col-md-6 mb-4">
+          <div class="card shadow border-warning h-100">
+            <div class="card-header bg-warning text-white text-center fw-bold">
+              Booking #101
+            </div>
+
+            <div class="card-body">
+              <h5 class="card-title">Car ID: 12</h5>
+              <p class="card-text mb-1"><strong>Name:</strong> John Doe</p>
+              <p class="card-text mb-1"><strong>City:</strong> New York</p>
+              <p class="card-text mb-1"><strong>Mobile:</strong> 9876543210</p>
+              <p class="card-text mb-1"><strong>Email:</strong> johnexample.com</p>
+              <p class="card-text mb-1"><strong>Date:</strong> 2025-10-01</p>
+              <p class="card-text mb-1"><strong>Discount:</strong> 5%</p>
+              <p class="card-text"><strong>Total:</strong> ₹4500</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Booking Card 2 -->
+        <div class="col-md-6 mb-4">
+          <div class="card shadow border-warning h-100">
+            <div class="card-header bg-warning text-white text-center fw-bold">
+              Booking #102
+            </div>
+
+            <div class="card-body">
+              <h5 class="card-title">Car ID: 15</h5>
+              <p class="card-text mb-1"><strong>Name:</strong> Alice Smith</p>
+              <p class="card-text mb-1"><strong>City:</strong> Chicago</p>
+              <p class="card-text mb-1"><strong>Mobile:</strong> 9988776655</p>
+              <p class="card-text mb-1"><strong>Email:</strong> aliceexample.com</p>
+              <p class="card-text mb-1"><strong>Date:</strong> 2025-10-02</p>
+              <p class="card-text mb-1"><strong>Discount:</strong> 0%</p>
+              <p class="card-text"><strong>Total:</strong> ₹5000</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right Column: Booking Form -->
+    <div class="col-4">
+      <div class="card shadow border-warning">
+        <div class="card-header bg-warning text-white fw-bold">
+          New Booking
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="row mb-3">
+              <div class="col-6">
+                <input type="text" class="form-control" placeholder="Customer Name" required>
+              </div>
+              <div class="col-6">
+                <input type="text" class="form-control" placeholder="Customer City" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-6">
+                <input type="text" class="form-control" placeholder="Mobile No" required>
+              </div>
+              <div class="col-6">
+                <input type="email" class="form-control" placeholder="Email" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-6">
+                <input type="number" class="form-control" placeholder="Car Id" required>
+              </div>
+              <div class="col-6">
+                <input type="date" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-6">
+                <input type="number" class="form-control" placeholder="Discount">
+              </div>
+              <div class="col-6">
+                <input type="number" class="form-control" placeholder="Total Bill" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100">Book Car</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Right Column: Booking Form -->
+<div class="col-4 d-flex justify-content-center align-items-center">
+  <div class="card shadow border-warning w-100">
+    <div class="card-header bg-warning text-white fw-bold text-center">
+      Booking Form
+    </div>
+    <div class="card-body">
+      <form [formGroup]="bookingForm">
+
+        <input type="hidden" id="BookingId"> <!-- hidden for update -->
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">Customer Name</label>
+            <input type="text" formControlName="customerName" class="form-control" id="CustomerName"
+              placeholder="Customer Name" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Customer City</label>
+            <input type="text" formControlName="customerCity" class="form-control" id="CustomerCity"
+              placeholder="Customer City" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">Mobile No</label>
+            <input type="text" formControlName="mobileNo" class="form-control" id="MobileNo" placeholder="Mobile No"
+              required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Email</label>
+            <input type="email" formControlName="email" class="form-control" id="Email" placeholder="Email" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">carId</label>
+            <select id="CarId" class="form-control" aria-label="Select Car" required>
+              <option value="">-- Choose Car --</option>
+              <option value="1">Car 1</option>
+              <option value="2">Car 2</option>
+              <option value="3">Car 3</option>
+              <select formControlName="carId" class="form-select">
+                @for(item of carList; track $index){
+                <option [value]="item.carId">{{item.regNo}}</option>
+                }
+              </select>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Booking Date</label>
+            <input type="date" formControlName="bookingDate" class="form-control" id="BookingDate" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">Discount</label>
+            <input type="number" formControlName="discount" class="form-control" id="Discount" placeholder="Discount">
+          </div>
+          <div class="col-6">
+            <label class="form-label">TotalBillAmount</label>
+            <input type="number" formControlName="totalBillAmount" class="form-control" id="TotalBillAmount"
+              placeholder="Total Bill" required>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="button" (click)="onSave()" class="btn btn-custom"><i class="fa fa-save"></i>Save</button>
+          <button type="reset" class="btn btn-secondary"><i class="fa fa-times"></i>Clear</button>
+        </div>
+        <!-- Action Buttons -->
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-success w-50" onclick="addBooking()">Add</button>
+          <button type="button" class="btn btn-primary w-50" onclick="updateBooking()">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="row">
+  <!-- User 1 -->
+  <div class="col-6 col-ml-3">
+    @for (item of bookingList; track $index) {
+    <div class="booking-card bg-white p-2">
+      <h6><i class="fa fa-user"></i>{{item.customerName}}</h6>
+      <small><i class="fa fa-map-marker"></i>{{item.brand}} {{item.model}}</small><br>
+      <small><i class="fa fa-phone"></i> {{item.mobileNo}}</small><br>
+      <small><i class="fa fa-car"></i>Reg No: {{item.customerName}}</small><br>
+      <small><i class="fa fa-calendar"></i>{{item.bookingDate | date:'dd-MMM-yy'}}</small><br>
+      <small><strong>Bill: ${{item.customerName}}</strong></small>
+    </div>
+
+    }
+
+    <!-- User 2 -->
+    <div class="col-6 col-ml-3">
+      <div class="booking-card bg-white p-2">
+        <h6><i class="fa fa-user"></i> Priya</h6>
+        <small><i class="fa fa-map-marker"></i> New York</small><br>
+        <small><i class="fa fa-phone"></i> +91 9876543210</small><br>
+        <small><i class="fa fa-car"></i> CarID: 102</small><br>
+        <small><i class="fa fa-calendar"></i> 16-09-2025</small><br>
+        <small><strong>Bill: $200</strong></small>
+      </div>
+    </div>
+
+    <!-- User 3 -->
+    <div class="col-6 col-ml-3">
+      <div class="booking-card bg-white p-2">
+        <h6><i class="fa fa-user"></i> Arjun</h6>
+        <small><i class="fa fa-map-marker"></i> Los Angeles</small><br>
+        <small><i class="fa fa-phone"></i> +91 1122334455</small><br>
+        <small><i class="fa fa-car"></i> CarID: 103</small><br>
+        <small><i class="fa fa-calendar"></i> 17-09-2025</small><br>
+        <small><strong>Bill: $220</strong></small>
+      </div>
+    </div>
+
+    <!-- User 4 -->
+    <div class="col-6 col-ml-3">
+      <div class="booking-card bg-white p-2">
+        <h6><i class="fa fa-user"></i> Sneha</h6>
+        <small><i class="fa fa-map-marker"></i> Miami</small><br>
+        <small><i class="fa fa-phone"></i> +91 5566778899</small><br>
+        <small><i class="fa fa-car"></i> CarID: 104</small><br>
+        <small><i class="fa fa-calendar"></i> 18-09-2025</small><br>
+        <small><strong>Bill: $250</strong></small>
+      </div>
+    </div>
+  </div>

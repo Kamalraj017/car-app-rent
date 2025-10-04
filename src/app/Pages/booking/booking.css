@@ -1,0 +1,70 @@
+.car-img {
+  width: 80px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.card-body p {
+  margin-bottom: 0.3rem;
+}
+
+
+.card{
+    box-shadow: 0 6px 15px rgba(0,0, 0, 0.1);
+    border-radius:12px;
+}
+
+.form-control:focus{
+    border-color:#f0ad4e;
+    box-shadow: 0 0px 5px rgba(240, 173, 78, 0.5);
+}
+.btn-custom{
+    background-color: linear-gradient(90deg, #f0ad4e, #ff8c00);
+    color:#fff;
+    border:none;
+}
+.btn-custom:hover{
+    background:linear-gradient(90deg, #e69500, #cc7000);
+
+}
+.booking-card{
+    border-left:6px solid #f0ad4e;
+    transition: transform 0.2s;
+}
+
+.booking-card:hover{
+    transform: translateY(-4px);
+}
+
+.booking-info span{
+    font-weight: 500;
+    color:#333;
+}
+
+
+  .booking-card {
+      max-width: 260px;
+      margin: auto;
+      font-size: 0.85rem;
+    }
+    .booking-card img {
+      height: 100px;
+      object-fit: cover;
+      border-bottom: 1px solid #ddd;
+    }
+    .booking-card .card-body {
+      padding: 0.5rem 0.75rem;
+    }
+    .booking-card .card-title {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .booking-card p {
+      margin-bottom: 0.25rem;
+    }
+    .card-header {
+      padding: 0.4rem;
+      font-size: 0.9rem;
+    }
+

@@ -1,0 +1,96 @@
+ .parent {
+     background: linear-gradient(135deg, #667eea, #764ba2);
+     height: 100vh;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ }
+
+ .login-card {
+     background: #fff;
+     border-radius: 15px;
+     box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+     padding: 2rem;
+     width: 100%;
+     max-width: 380px;
+     animation: fadeInUp 1s ease;
+ }
+
+ .login-card .form-control {
+     border-radius: 30px;
+     padding-left: 40px;
+ }
+
+ .login-card .input-group-text {
+     border: none;
+     background: transparent;
+     position: absolute;
+     left: 15px;
+     top: 50%;
+     transform: translateY(-50%);
+     color: #666;
+ }
+
+ .login-icon {
+     font-size: 3rem;
+     color: #764ba2;
+     margin-bottom: 1rem;
+     animation: bounce 1.5s infinite;
+ }
+
+ .btn-custom {
+     border-radius: 30px;
+     background: #667eea;
+     color: #fff;
+     font-weight: bold;
+     transition: 0.3s;
+ }
+
+ .btn-custom:hover {
+     background: #5645b2;
+     transform: scale(1.05);
+ }
+
+ @keyframes fadeInUp {
+     from {
+         transform: translateY(40px);
+         opacity: 0;
+     }
+
+     to {
+         transform: translateY(0);
+         opacity: 1;
+     }
+ }
+
+ @keyframes bounce {
+
+     0%,
+     100% {
+         transform: translateY(0);
+     }
+
+     50% {
+         transform: translateY(-8px);
+     }
+ }
+
+
+ /* Elegant Navy-Blue Gradient */
+.gradient-card {
+  background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Alternative - Corporate Blue */
+.gradient-card.blue {
+  background: linear-gradient(135deg, #00416a 0%, #e4e5e6 100%);
+}
+
+/* Alternative - Subtle Gray */
+.gradient-card.gray {
+  background: linear-gradient(135deg, #3c3b3f 0%, #605c3c 100%);
+}

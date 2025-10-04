@@ -1,0 +1,265 @@
+<div class="container">
+  <h2 class="mb-4 text-center">Car Renting - Vehicle Management</h2>
+  <div class="row g-4">
+
+    <!-- Vehicle List -->
+    <div class="col-8">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          Vehicle List
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>CarId</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Color</th>
+                <th>Daily Rate</th>
+
+                <th>Reg No</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for(item of carList; track $index){
+              <tr>
+                <td>{{$index}}</td>
+                <td>{{item.brand}}</td>
+                <td>{{item.model}}</td>
+                <td>{{item.year}}</td>
+                <td>{{item.color}}</td>
+                <td>{{item.dailyRate}}</td>
+
+                <td>{{item.regNo}}</td>
+                <td>
+                  <button class="btn btn-sm btn-warning" (click)="onEdit(item)"><i
+                      class="fa fa-pencil"></i>Edit</button>
+                  <button class="btn btn-sm btn-danger" (click)="onDeleteCarById(item.carId)">Delete</button>
+                </td>
+              </tr>
+              }
+
+
+              <tr>
+                <td>1</td>
+                <td>Honda</td>
+                <td>Civic</td>
+                <td>2021</td>
+                <td>Black</td>
+                <td>$55</td>
+
+                <td>XYZ789</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>2</td>
+                <td>Toyota</td>
+                <td>Corolla</td>
+                <td>2022</td>
+                <td>White</td>
+                <td>$60</td>
+                <td>ABC123</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+              <tr>
+
+              <tr>
+                <td>3</td>
+                <td>Toyota</td>
+                <td>Corolla</td>
+                <td>2022</td>
+                <td>White</td>
+                <td>$60</td>
+
+                <td>ABC123</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>4</td>
+                <td>Ford</td>
+                <td>Focus</td>
+                <td>2020</td>
+                <td>Blue</td>
+                <td>$50</td>
+
+                <td>DEF456</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>5</td>
+                <td>Chevrolet</td>
+                <td>Malibu</td>
+                <td>2021</td>
+                <td>Gray</td>
+                <td>$58</td>
+
+                <td>GHI789</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>6</td>
+                <td>Nissan</td>
+                <td>Altima</td>
+                <td>2019</td>
+                <td>Silver</td>
+                <td>$52</td>
+
+                <td>JKL012</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>7</td>
+                <td>BMW</td>
+                <td>3 Series</td>
+                <td>2022</td>
+                <td>Black</td>
+                <td>$80</td>
+
+                <td>MNO345</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>8</td>
+                <td>Mercedes</td>
+                <td>C Class</td>
+                <td>2021</td>
+                <td>White</td>
+                <td>$85</td>
+
+                <td>PQR678</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>9</td>
+                <td>Audi</td>
+                <td>A4</td>
+                <td>2020</td>
+                <td>Gray</td>
+                <td>$78</td>
+
+                <td>STU901</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>10</td>
+                <td>Kia</td>
+                <td>Optima</td>
+                <td>2019</td>
+                <td>Red</td>
+                <td>$50</td>
+
+                <td>VWX234</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>11</td>
+                <td>Hyundai</td>
+                <td>Elantra</td>
+                <td>2021</td>
+                <td>Blue</td>
+                <td>$54</td>
+
+                <td>YZA567</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">Edit</button>
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+
+              <!-- Add more rows dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehicle Form -->
+    <div class="col-4">
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          Add / Edit Vehicle
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Brand</label>
+              <input type="text" [(ngModel)]="newCarObj.brand" name="brand" class="form-control" placeholder="Brand">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Model</label>
+              <input type="text" [(ngModel)]="newCarObj.model" name="model" class="form-control" placeholder="Model">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Year</label>
+              <input type="number" [(ngModel)]="newCarObj.year" name="year" class="form-control" placeholder="Year">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Color</label>
+              <input type="text" [(ngModel)]="newCarObj.color" name="color" class="form-control" placeholder="Color">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Daily Rate</label>
+              <input type="number" [(ngModel)]="newCarObj.dailyRate" name="dailyRate" class="form-control"
+                placeholder="Daily Rate">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Registration No</label>
+              <input type="text" [(ngModel)]="newCarObj.regNo" name="regNo" class="form-control" placeholder="Reg No">
+            </div>
+            @if(newCarObj.carId == 0){
+<button type="button" (click)="onSaveCar()" class="btn btn-success w-100"><i class="fa-fa-save"></i>Save
+              Vehicle</button>
+            } @else {
+              <button type="button" (click)="onupdateCar()" class="btn btn-warning"><i class="fa-fa-update"></i>Update</button>
+            }
+           
+            <button type="reset" class="btn btn-success w-100"><i class="fa-fa-time"></i>reset</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
